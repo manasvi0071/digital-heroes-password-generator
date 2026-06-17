@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Password Generator | Manasvi Kambli</title>
+  <meta name="description" content="Free password generator built by Manasvi Kambli for Digital Heroes." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --card-2: #1f2937;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --border: #334155;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(17, 24, 39, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .info-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .output-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #passwordOutput {
+      flex: 1;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .copy-btn,
+    .generate-btn,
+    .dh-btn {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+    }
+
+    .copy-btn:hover,
+    .generate-btn:hover,
+    .dh-btn:hover {
+      background: var(--accent-hover);
+      color: white;
+    }
+
+    .controls {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .row label {
+      font-size: 15px;
+    }
+
+    input[type="number"] {
+      width: 90px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: white;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.2);
+    }
+
+    .generate-btn,
+    .dh-btn {
+      width: 100%;
+      margin-top: 10px;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .message {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      .output-box {
+        flex-direction: column;
+      }
+
+      .row {
+        flex-direction: row;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Secure Password Generator</h1>
+    <p class="subtitle">Generate strong passwords instantly for your accounts and projects.</p>
+
+    <div class="info-box">
+      <strong>Full Name:</strong> Manasvi Kambli<br />
+      <strong>Email:</strong> your-email@example.com
+    </div>
+
+    <div class="output-box">
+      <input type="text" id="passwordOutput" readonly placeholder="Your generated password will appear here" />
+      <button class="copy-btn" id="copyBtn">Copy</button>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <label for="length">Password Length</label>
+        <input type="number" id="length" min="6" max="32" value="12" />
+      </div>
+
+      <div class="row">
+        <label for="uppercase">Include Uppercase</label>
+        <input type="checkbox" id="uppercase" checked />
+      </div>
+
+      <div class="row">
+        <label for="numbers">Include Numbers</label>
+        <input type="checkbox" id="numbers" checked />
+      </div>
+
+      <div class="row">
+        <label for="symbols">Include Symbols</label>
+        <input type="checkbox" id="symbols" checked />
+      </div>
+    </div>
+
+    <button class="generate-btn" id="generateBtn">Generate Password</button>
+
+    <p class="message" id="message"></p>
+
+    <a
+      class="dh-btn"
+      href="https://digitalheroesco.com"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Built for Digital Heroes
+    </a>
+
+    <p class="footer-note">
+      I’ve personally needed tools like this while creating accounts for websites, developer platforms, and project dashboards, and I wanted a simpler free version that works instantly.
+    </p>
+  </div>
+
+  <script>
+    const passwordOutput = document.getElementById("passwordOutput");
+    const lengthInput = document.getElementById("length");
+    const uppercaseInput = document.getElementById("uppercase");
+    const numbersInput = document.getElementById("numbers");
+    const symbolsInput = document.getElementById("symbols");
+    const generateBtn = document.getElementById("generateBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const message = document.getElementById("message");
+
+    const lowercaseChars = "abcdefghijklmnopqrstuvwxyz";
+    const uppercaseChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const numberChars = "0123456789";
+    const symbolChars = "!@#$%^&*()_+{}[]<>?/|~";
+
+    function generatePassword() {
+      const length = parseInt(lengthInput.value);
+
+      if (length < 6 || length > 32) {
+        message.textContent = "Please choose a password length between 6 and 32.";
+        message.style.color = "#ef4444";
+        return;
+      }
+
+      let chars = lowercaseChars;
+      let requiredChars = [getRandomChar(lowercaseChars)];
+
+      if (uppercaseInput.checked) {
+        chars += uppercaseChars;
+        requiredChars.push(getRandomChar(uppercaseChars));
+      }
+
+      if (numbersInput.checked) {
+        chars += numberChars;
+        requiredChars.push(getRandomChar(numberChars));
+      }
+
+      if (symbolsInput.checked) {
+        chars += symbolChars;
+        requiredChars.push(getRandomChar(symbolChars));
+      }
+
+      if (!uppercaseInput.checked && !numbersInput.checked && !symbolsInput.checked) {
+        chars = lowercaseChars;
+      }
+
+      let passwordArray = [...requiredChars];
+
+      while (passwordArray.length < length) {
+        passwordArray.push(getRandomChar(chars));
+      }
+
+      passwordArray = shuffleArray(passwordArray).slice(0, length);
+      const finalPassword = passwordArray.join("");
+
+      passwordOutput.value = finalPassword;
+      message.textContent = "Strong password generated successfully.";
+      message.style.color = "#22c55e";
+    }
+
+    function getRandomChar(charSet) {
+      return charSet[Math.floor(Math.random() * charSet.length)];
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    generateBtn.addEventListener("click", generatePassword);
+
+    copyBtn.addEventListener("click", async () => {
+      if (!passwordOutput.value) {
+        message.textContent = "Generate a password first.";
+        message.style.color = "#ef4444";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(passwordOutput.value);
+        message.textContent = "Password copied to clipboard.";
+        message.style.color = "#22c55e";
+      } catch (error) {
+        message.textContent = "Copy failed. Please copy manually.";
+        message.style.color = "#ef4444";
+      }
+    });
+
+    generatePassword();
+  </script>
+</body>
+</html>
